@@ -1,0 +1,59 @@
+{
+  "desktop": {
+    "landing": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "Dashboard": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "Inventory & Stock": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "Material Master": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "Inward & Outward": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "Project Sites": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "Purchasing & Finance": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "Reports & Analytics": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "AI Demand Forecasting": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "Roles, Audit & Reset": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    }
+  },
+  "responsive": {
+    "laptop_1280x800": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280
+    },
+    "tablet_768x1024": {
+      "scrollWidth": 768,
+      "innerWidth": 768
+    },
+    "mobile_390x844": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    }
+  },
+  "errors": []
+}

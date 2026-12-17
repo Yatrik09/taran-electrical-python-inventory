@@ -1,0 +1,9 @@
+streamlit==1.68.0
+SQLAlchemy==2.0.59
+pandas==2.2.3
+numpy==2.2.2
+scikit-learn==1.6.1
+joblib==1.4.2
+plotly==6.0.1
+reportlab==4.5.1
+pydantic==2.11.10

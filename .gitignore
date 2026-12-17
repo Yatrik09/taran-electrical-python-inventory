@@ -1,0 +1,29 @@
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Local secrets & environment files
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Ephemeral SQLite databases & visitor runtime sandboxes
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+runtime_sandboxes/
+tmp/
+
+# Test outputs & temporary browser artifacts
+test-results/
+playwright-report/
+docs/ui-review/*.tmp.png

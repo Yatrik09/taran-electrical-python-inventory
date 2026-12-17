@@ -1,0 +1,47 @@
+name: Taran Electrical Python & Streamlit CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+          python -m playwright install chromium --with-deps
+
+      - name: Lint with Ruff
+        run: ruff check .
+
+      - name: Verify required root deliverables & ML manifest
+        run: |
+          test -f app.py
+          test -f electrical_material_consumption.csv
+          test -f requirements.txt
+          test -f Project_Report.pdf
+          test -f model_artifacts/manifest.json
+          python -c "import json; m=json.load(open('model_artifacts/manifest.json')); assert len(m.get('models', [])) == 4, m"
+
+      - name: Run full pytest suite (SQLite invariants, ML, AppTest & Playwright E2E)
+        run: pytest -v --tb=short
