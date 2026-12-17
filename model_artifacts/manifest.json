@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-17T12:34:01.875014+00:00",
+  "generated_at": "2026-12-17T13:02:59.877147+00:00",
   "demo_reference_date": "2026-12-17",
   "training_seed": 20261217,
   "dataset_path": "electrical_material_consumption.csv",
-  "dataset_sha256": "4239f07615da8c79a3f52a96ba64fc25b7e8d5280b90ee4bca1eddbd9e86b9db",
+  "dataset_sha256": "b9c4d2c4ca58ad3a42a6482d42c6b578be5fbc2877aa0b3d1b6f1d089702509c",
   "dataset_rows": 1198,
   "models": [
     {
@@ -13,7 +13,7 @@
       "horizon_days": 14,
       "cutoff_date": "2026-12-17",
       "training_rows": 900,
-      "dataset_sha256": "4239f07615da8c79a3f52a96ba64fc25b7e8d5280b90ee4bca1eddbd9e86b9db",
+      "dataset_sha256": "b9c4d2c4ca58ad3a42a6482d42c6b578be5fbc2877aa0b3d1b6f1d089702509c",
       "training_seed": 20261217,
       "feature_schema_hash": "8e93ec337c4da9e2",
       "dependency_versions": {
@@ -193,7 +193,7 @@
         "crossing_violations_after_sort": 0
       },
       "artifact_filename": "demo_model-h14-2026-12-17.joblib",
-      "artifact_sha256": "bd9ef4086643fb18a5f25179fa9cb5b1cff0e4e9747a7a6ec003febb27216479"
+      "artifact_sha256": "a5c39aa3a4285630047ef20f60763d8969078c2337c89a645ebe0fe0e2fbc8a1"
     },
     {
       "version_tag": "demo_model-h30-2026-12-17",
@@ -202,7 +202,7 @@
       "horizon_days": 30,
       "cutoff_date": "2026-12-17",
       "training_rows": 900,
-      "dataset_sha256": "4239f07615da8c79a3f52a96ba64fc25b7e8d5280b90ee4bca1eddbd9e86b9db",
+      "dataset_sha256": "b9c4d2c4ca58ad3a42a6482d42c6b578be5fbc2877aa0b3d1b6f1d089702509c",
       "training_seed": 20261217,
       "feature_schema_hash": "8e93ec337c4da9e2",
       "dependency_versions": {
@@ -382,7 +382,7 @@
         "crossing_violations_after_sort": 0
       },
       "artifact_filename": "demo_model-h30-2026-12-17.joblib",
-      "artifact_sha256": "4804cd63931753507debef743ef4700ae23706d1e9c7baebd29696c6b85fa42b"
+      "artifact_sha256": "56f7280ff6ccba7f9381fa1d484286c1ed6dad372b422c0b56da8ba4611995ea"
     },
     {
       "version_tag": "demo_model-h60-2026-12-17",
@@ -391,7 +391,7 @@
       "horizon_days": 60,
       "cutoff_date": "2026-12-17",
       "training_rows": 900,
-      "dataset_sha256": "4239f07615da8c79a3f52a96ba64fc25b7e8d5280b90ee4bca1eddbd9e86b9db",
+      "dataset_sha256": "b9c4d2c4ca58ad3a42a6482d42c6b578be5fbc2877aa0b3d1b6f1d089702509c",
       "training_seed": 20261217,
       "feature_schema_hash": "8e93ec337c4da9e2",
       "dependency_versions": {
@@ -571,7 +571,7 @@
         "crossing_violations_after_sort": 0
       },
       "artifact_filename": "demo_model-h60-2026-12-17.joblib",
-      "artifact_sha256": "e856c54896c86eb6b3962b8966fd615f0f4770903a52dda4380ffad00dc6ba51"
+      "artifact_sha256": "373beec5b8253a0bde48f283a43ac3ed04f71b3a538fd7e45490b38c3c61c695"
     },
     {
       "version_tag": "demo_model-h90-2026-12-17",
@@ -580,7 +580,7 @@
       "horizon_days": 90,
       "cutoff_date": "2026-12-17",
       "training_rows": 810,
-      "dataset_sha256": "4239f07615da8c79a3f52a96ba64fc25b7e8d5280b90ee4bca1eddbd9e86b9db",
+      "dataset_sha256": "b9c4d2c4ca58ad3a42a6482d42c6b578be5fbc2877aa0b3d1b6f1d089702509c",
       "training_seed": 20261217,
       "feature_schema_hash": "8e93ec337c4da9e2",
       "dependency_versions": {
@@ -760,7 +760,7 @@
         "crossing_violations_after_sort": 0
       },
       "artifact_filename": "demo_model-h90-2026-12-17.joblib",
-      "artifact_sha256": "4379c53bd3eea0f8281d02184e8eef38adf65ac7bf2dc8465e97af054db1659e"
+      "artifact_sha256": "1f79e885ca84856c99aac630612653d110d59920b86fc04a6c9ebc2474158bbe"
     }
   ]
 }

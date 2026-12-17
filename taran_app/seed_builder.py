@@ -903,7 +903,7 @@ def export_consumption_csv(db_path: Path, csv_path: Path = CSV_DATASET_PATH) -> 
         "is_synthetic_demo",
     ]
     with csv_path.open("w", newline="", encoding="utf-8") as fp:
-        writer = csv.DictWriter(fp, fieldnames=fieldnames)
+        writer = csv.DictWriter(fp, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         for r in rows:
             writer.writerow(
