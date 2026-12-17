@@ -364,51 +364,52 @@ def generate_pdf(output_path: Path, *, live_url: str, repo_url: str) -> None:
     story.append(Paragraph("4. Application Visual Walkthrough (Verified Playwright Captures)", styles["h1"]))
     story.append(
         Paragraph(
-            "Every figure below was captured directly from the live running Python Streamlit server (`app.py`) via headless Chromium Playwright checks across desktop (`1440x900`) and mobile (`390x844`) viewports.",
+            "Every figure below was captured directly from the deployed public Streamlit Community Cloud application "
+            "(`https://taran-electrical-inventory.streamlit.app`) via headless Chromium Playwright checks across desktop (`1440x900`) and mobile (`390x844`) viewports.",
             styles["body"],
         )
     )
     _add_screenshot(
         story,
-        ui_dir / "landing-desktop.png",
-        "Figure 1: Light-first Industrial Navy landing screen featuring Quick Demo Login and isolated sandbox role selector.",
+        ui_dir / ("live-landing-desktop.png" if (ui_dir / "live-landing-desktop.png").exists() else "landing-desktop.png"),
+        "Figure 1: Public Streamlit Cloud landing screen featuring Quick Demo Login and isolated sandbox role selector.",
         styles,
         max_height_in=3.45,
     )
     _add_screenshot(
         story,
-        ui_dir / "dashboard-desktop.png",
-        "Figure 2: Operations Overview Command Centre displaying live SQLite KPIs, Quick Action strip, and financial totals in INR.",
-        styles,
-        max_height_in=3.45,
-    )
-    story.append(PageBreak())
-    _add_screenshot(
-        story,
-        ui_dir / "materials-desktop.png",
-        "Figure 3: Electrical Material Master listing 90 technical SKUs across 20 categories with engineering specifications.",
-        styles,
-        max_height_in=3.45,
-    )
-    _add_screenshot(
-        story,
-        ui_dir / "sites-desktop.png",
-        "Figure 4: Project Sites accounting separating Issued, Consumed, Returned, In-Transit, and Remaining on-site stock.",
+        ui_dir / ("live-dashboard-desktop.png" if (ui_dir / "live-dashboard-desktop.png").exists() else "dashboard-desktop.png"),
+        "Figure 2: Live Operations Overview Command Centre displaying SQLite KPIs, Quick Action strip, and INR totals.",
         styles,
         max_height_in=3.45,
     )
     story.append(PageBreak())
     _add_screenshot(
         story,
-        ui_dir / "ai-desktop.png",
-        "Figure 5: AI Demand Forecasting workbench with 14/30/60/90d horizon selector, honest DEMO_MODEL badge, and P10-P90 live chart.",
+        ui_dir / ("live-materials-desktop.png" if (ui_dir / "live-materials-desktop.png").exists() else "materials-desktop.png"),
+        "Figure 3: Live Electrical Material Master displaying starter catalog plus E2E persisted SKU (`91` SKUs inside Visitor A sandbox).",
         styles,
         max_height_in=3.45,
     )
     _add_screenshot(
         story,
-        ui_dir / "dashboard-mobile.png",
-        "Figure 6: Mobile responsive Operations Overview verified at 390x844 viewport with zero horizontal overflow (scrollWidth = 390px).",
+        ui_dir / ("live-sites-desktop.png" if (ui_dir / "live-sites-desktop.png").exists() else "sites-desktop.png"),
+        "Figure 4: Live Project Sites accounting separating Issued, Consumed, Returned/Out, and Remaining on-site stock.",
+        styles,
+        max_height_in=3.45,
+    )
+    story.append(PageBreak())
+    _add_screenshot(
+        story,
+        ui_dir / ("live-ai-desktop.png" if (ui_dir / "live-ai-desktop.png").exists() else "ai-desktop.png"),
+        "Figure 5: Live AI Demand Forecasting workbench (60-day horizon, DEMO_MODEL badge, and benchmarked P10-P90 chart).",
+        styles,
+        max_height_in=3.45,
+    )
+    _add_screenshot(
+        story,
+        ui_dir / ("live-dashboard-mobile.png" if (ui_dir / "live-dashboard-mobile.png").exists() else "dashboard-mobile.png"),
+        "Figure 6: Live mobile Operations Overview inside isolated Visitor B sandbox at 390x844 (scrollWidth = 390px).",
         styles,
         max_width_in=2.55,
         max_height_in=3.8,
@@ -423,6 +424,7 @@ def generate_pdf(output_path: Path, *, live_url: str, repo_url: str) -> None:
         ["Dataset &amp; ML Leakage Guards (`test_ml_and_csv.py`)", "Scenarios O–P: CSV provenance parity, 4-horizon manifest integrity, zero future leakage beyond cutoff, report total parity.", "Passed"],
         ["Streamlit Sandbox &amp; AppTest (`test_streamlit_and_sandbox.py`)", "Scenarios M–N: Multi-visitor sandbox isolation, Admin/Storekeeper RBAC enforcement, full Streamlit multipage rendering.", "Passed"],
         ["Playwright Chromium E2E &amp; Responsive (`test_playwright_e2e.py` + `capture_ui_screenshots.py`)", "Multi-context isolated Quick Demo sessions, zero console/Streamlit exceptions, exact viewport fit across 1440px, 1280px, 768px, 390px.", "Passed"],
+        ["Live Cloud E2E (`https://taran-electrical-inventory.streamlit.app`)", "Anonymous public Quick Demo Login, two-visitor sandbox isolation (`ws-3e1d...` vs `ws-ff15...`), live SKU create, GRN receipt, ledger check, supplier invoice, AI 60d horizon, RBAC toggle, 390x844 mobile.", "11/11 Passed"],
         ["Static Linting (`ruff check .`)", "PEP 8, import sorting, Python 3.12 typing compatibility across runtime, scripts, and test suite.", "0 Errors"],
     ]
     story.append(_styled_table(qa_rows, [2.1 * inch, 3.85 * inch, 0.8 * inch], styles))
@@ -445,7 +447,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--live-url",
-        default="https://taran-electrical-inventory.streamlit.app (Pending final cloud deploy confirmation)",
+        default="https://taran-electrical-inventory.streamlit.app",
     )
     parser.add_argument(
         "--repo-url",

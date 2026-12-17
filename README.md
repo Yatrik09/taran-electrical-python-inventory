@@ -5,7 +5,7 @@
 **Pure-Python Enterprise Inventory, Site Accounting & Demand Forecasting Platform**
 
 - **Repository:** `https://github.com/Yatrik09/taran-electrical-python-inventory`
-- **Live Application:** `https://taran-electrical-inventory.streamlit.app` *(verified once deployed on Streamlit Community Cloud)*
+- **Live Application:** https://taran-electrical-inventory.streamlit.app *(Public Quick Demo — No login/secrets required)*
 - **Technical Stack:** Python 3.12 · Streamlit · SQLAlchemy 2.0 · SQLite (Immutable Ledger Triggers + Atomic Sandboxes) · Pandas · Scikit-learn · Plotly · ReportLab
 
 ---
